@@ -2,12 +2,19 @@
 name: 100x-cook
 description: "Use for /100x-cook, or when the owner gives one simple idea and wants the finished product back: 'let it cook', 'cook me a booking app', 'build the whole thing until it is ready to ship', 'one prompt to a finished product'. Works out everything a finished product of that kind needs, builds it, and keeps testing and fixing until a separate judge says it is ready to ship. It stops when it is done, or says what is in the way. Not for one bug or one feature, which 100x does, and not for judging work that is already built, which is 100x-grind."
 license: MIT
-compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 74 of them and docs/harnesses.md lists each app's folder. The owner installs the tool from the pinned release named in docs/install.md of the repository, whose commands check its SHA-256 first, and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
+compatibility: "Needs the 100x command line tool on PATH (Node 22 or newer, and git) and the other skills of the 100x suite that this one names. Loads in any app that reads a SKILL.md folder; the installer knows 74 of them and docs/harnesses.md lists each app's folder. Use only the pinned local fork. The owner handles installs and the agent installs nothing. Browser checks use Playwright, which `100x browsers` installs."
 metadata:
-  author: "DeadInternetStudios"
+  author: "sljenkins975"
   version: "0.2.0"
-  repository: "https://github.com/DeadInternetStudios/100x-engineer-skill"
+  repository: "https://github.com/sljenkins975/100x-engineer-skill"
 ---
+
+## Local security policy
+
+This section overrides every conflicting procedure, reference, or example below.
+Use only the owner's reviewed fork at a pinned commit. Never sync, upgrade, install software, or fall back to upstream tools. Ask the owner to handle missing dependencies.
+Do not publish previews, deploy, contact external reviewers, delegate to other agents, or launch unattended jobs. Use local self-review and disclose the skipped checks.
+Before running repository commands, show the owner the exact command, directory and effects and obtain explicit approval. Never answer an approval challenge, simulate a terminal, or work around a refusal. Stop and report blocked steps.
 
 # Cook
 

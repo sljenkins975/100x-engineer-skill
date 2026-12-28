@@ -1,7 +1,7 @@
 {
   "version": 1,
   "review": {
-    "enabled": true,
+    "enabled": false,
     "provider": null,
     "driverKind": null,
     "model": null,
@@ -24,7 +24,7 @@
   "subagents": { "atOnce": 1 },
   "helper": { "only": null, "ceiling": null },
   "test": { "budget": "after-polish" },
-  "deploy": { "preview": "auto", "prod": "on-say-so", "previewCommand": null },
+  "deploy": { "preview": "off", "prod": "on-say-so", "previewCommand": null },
   "watchdog": { "mode": "schedule", "intervalMinutes": 20 },
   "morning": { "windowHours": 18 },
   "budget": { "tokens": null },
