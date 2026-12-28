@@ -1,8 +1,10 @@
 # Security policy
 
-Found a security problem in 100x? Report it privately through GitHub: [report a vulnerability](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new). Please do not open a public issue for it.
+Report fork issues privately at https://github.com/sljenkins975/100x-engineer-skill/security/advisories/new if available. If unavailable, contact the maintainer privately. Never post secrets or sensitive findings in public issues.
 
-Come to check the tool instead? [What it does on your machine](#what-the-tool-does-on-your-machine) and [how to check a release](#checking-a-release) are below.
+**Fork controls.** This section supersedes upstream guidance below. In this fork `deploy.preview` is `off`, external reviews are disabled, and project settings cannot enable either. CLI installs and shell checks require interactive approval. Each mutation approval covers the repeated runs for that command. Shell checks receive a restricted environment, but approved code retains account permissions. A terminal-capable agent can answer prompts. Use a disposable account without credentials. Host actions outside the CLI depend on the host permissions and instructions.
+
+**Upstream reference.** The remainder describes the original release and its historical findings. Upstream downloads, releases, badges and automated behavior do not describe the local fork. Use the reviewed commit and the fork instructions at the top of README.md.
 
 ## How to report
 

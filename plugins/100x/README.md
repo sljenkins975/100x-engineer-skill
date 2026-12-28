@@ -16,4 +16,6 @@ Use the primary skill for local work and self-review. The policy at the top of e
 - The optional template `fresh-data-check.mjs` requests the supplied URL. Review the destination before authorizing that check. Project tests and pages may also make network requests.
 - To remove links created by the installer use `100x install --uninstall`.
 
+See the [security policy](https://github.com/sljenkins975/100x-engineer-skill/blob/main/SECURITY.md) for reporting guidance. The controls above apply to this fork.
+
 MIT license. See NOTICE.md for upstream attribution.
