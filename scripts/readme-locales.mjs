@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const english = read('README.md');
+// These translations track the historical upstream document only.
+const english = read('README.md').split('<!-- End local fork notice -->\n').at(-1);
 const slug = s => s.replace(/^#+ /, '').trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 const xml = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const codes = [...english.matchAll(/href="docs\/i18n\/README\.([a-z]{2})\.md"/g)].map(m => m[1]);

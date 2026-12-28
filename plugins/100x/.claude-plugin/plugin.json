@@ -6,10 +6,10 @@
   "description": "Makes your agent finish the job and show proof: a fix with the bug shown before and after, a feature that was used and reviewed, or one sentence cooked into a finished product. Needs the separate 100x command line tool.",
   "author": {
     "name": "Dead Internet Studios",
-    "url": "https://github.com/DeadInternetStudios"
+    "url": "https://github.com/sljenkins975"
   },
-  "homepage": "https://github.com/DeadInternetStudios/100x-engineer-skill",
-  "repository": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+  "homepage": "https://github.com/sljenkins975/100x-engineer-skill",
+  "repository": "https://github.com/sljenkins975/100x-engineer-skill",
   "license": "MIT",
   "keywords": [
     "agent-skills",

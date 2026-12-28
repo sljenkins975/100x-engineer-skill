@@ -11,7 +11,7 @@ import { measure } from '../lib/mutate.mjs';
 import { spawnShell } from '../lib/proc.mjs';
 
 const cli = fileURLToPath(new URL('../bin/100x.mjs', import.meta.url));
-for (const name of ['review-call','review-run','review-verify','helper','night','watchdog','morning','eval','upstream','install','browsers']) {
+for (const name of ['review-call','review-run','review-verify','helper','night','watchdog','upstream','install','browsers']) {
   test('deny unattended ' + name, () => {
     const r = spawnSync(process.execPath, [cli, name], { input: 'yes\n', encoding: 'utf8' });
     assert.equal(r.status, 1);
@@ -42,4 +42,26 @@ test('no unattended shell, ledger or mutation execution', async () => {
   assert.throws(() => runRow('.', row), /interactive approval/);
   await assert.rejects(measure('.', row), /interactive approval/);
   assert.throws(() => spawnShell(row.command), /interactive approval/);
+});
+for (const argv of [['morning','--serve'],['morning','--open'],['morning','--detach'],['eval','bakeoff','pairs','fixture'],['eval','bakeoff','gallery','fixture','--out','gallery']]) {
+  test('deny active operation ' + argv.join(' '), () => {
+    const r = spawnSync(process.execPath, [cli, ...argv], { input: 'yes\n', encoding: 'utf8' });
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, /local policy/i);
+  });
+}
+
+test('browser status reads metadata without executing a project package', t => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'check-browser-'));
+  t.after(() => fs.rmSync(cwd, { recursive: true, force: true }));
+  const pkg = path.join(cwd, 'node_modules', 'playwright');
+  fs.mkdirSync(pkg, { recursive: true });
+  fs.mkdirSync(path.join(cwd, 'chromium-test'));
+  fs.writeFileSync(path.join(pkg, 'package.json'), JSON.stringify({ name: 'playwright', version: '1.0.0' }));
+  fs.writeFileSync(path.join(pkg, 'index.js'), "require('node:fs').writeFileSync('executed', 'yes')");
+  const r = spawnSync(process.execPath, [cli, 'browsers', '--check'], {
+    cwd, env: { ...process.env, PLAYWRIGHT_BROWSERS_PATH: cwd, X100_PLAYWRIGHT_FROM: cwd }, encoding: 'utf8'
+  });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(fs.existsSync(path.join(cwd, 'executed')), false);
 });

@@ -123,7 +123,7 @@ Read a stage's reference when you enter that stage, not before, and read each on
 | 4 | Polish | one pass on the look, measured before and after. `references/polish.md`. With more passes or `polish.judge` on, `references/polish-full.md` too | the pass has before and after counts, and its judge is answered when it had one | `100x/polish-1` and on |
 | 5 | Must not break | `references/must-not-break.md` | the check passes, after you showed it could fail, and its `finish --check` says ready | `100x/must-not-break` |
 | 6 | Review | Local self-review only | report gaps | local |
-| 7 | Ship | Skip deployment | log local-only policy | local |
+| 7 | Ship | Skip deployment per `references/ship.md` | log local-only policy | local |
 | 8 | Finish | `references/finish.md`, then `100x finish` | `100x finish` succeeds | `100x/finish` |
 
 With a fill clock (`100x clock` says use all the time) stage 8 waits. After stage 7 do rounds from `references/fill.md` until the work time is over. `100x finish` refuses before then.

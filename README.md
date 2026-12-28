@@ -1,8 +1,8 @@
-# 100x Engineer · local security fork
+## 100x Engineer · local security fork
 
 Based on DeadInternetStudios/100x-engineer-skill at `34b7ad35d6720ff07f96c878fab83cf2f52150c2`. Use a detached checkout of the **reviewed fork commit** and run `node bin/100x.mjs` there. Never use upstream installers, floating refs, npm releases, or automated sync. Review changes manually and rerun `node --test test/local-policy.test.mjs` before changing the pin.
 
-The CLI disables review drivers, helpers, eval, unattended runs, morning server and upstream checks. Deployment previews and review stay off even with old config. Use local self-review. Some upstream workflows will stop or report incomplete stages.
+The CLI disables review drivers, helpers, unattended runs, the morning server and upstream checks. Static reports and local scoring are available. Use --no-capture for offline pairing. Browser status checks read package metadata without executing Playwright. Deployment previews and review stay off even with old config. Use local self-review. Some upstream workflows will stop or report incomplete stages.
 Install and browser setup require terminal approval. Ledger checks and proof shells require approval of the command and directory. One mutation approval covers the baseline and repeated copies of that command. Shell children receive a minimal environment. Missing PATH entries or home settings may break tests.
 
 **Isolation limits.** A terminal challenge prevents piped consent but a terminal-capable agent can answer it. Keep approval terminals under human control. Approved code still has filesystem and network access. Use a disposable account or container without credentials. Host-agent commands outside the CLI are governed by instructions only. Only use this CLI and its 14 source skills. Upstream plugin bundles and integrations are outside this policy.
@@ -13,6 +13,7 @@ Install and browser setup require terminal approval. Ledger checks and proof she
 
 The following examples describe the original release and may install unmodified software. Follow the fork policy above.
 
+<!-- End local fork notice -->
 <!-- Built with github-readmes. The pictures are generated files, edit the spec and build again. -->
 
 <p align="center">
